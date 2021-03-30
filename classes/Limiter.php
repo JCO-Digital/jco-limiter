@@ -46,8 +46,6 @@ class Limiter {
 	 */
 	public function load() {
 		add_filter( 'rest_dispatch_request', array( $this, 'throttle' ), 10, 3 );
-		add_filter( 'rest_dispatch_request', array( $this, 'append_headers' ), 10, 3 );
-
 	}
 
 
