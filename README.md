@@ -6,7 +6,7 @@ Example for enabling rate limiting.
 
 ```
 register_rest_route(
-		"v1/rate-limited",
+		'v1/rate-limited',
 		'/rate-limited',
 		array(
 			'methods'             => 'GET',
