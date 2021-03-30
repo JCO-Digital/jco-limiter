@@ -1,29 +1,23 @@
 # README #
 
-This README would normally document whatever steps are necessary to get your application up and running.
+This is a plugin for restricting access to a/many WP REST API Endpoint.
 
-### What is this repository for? ###
+Example for enabling rate limiting.
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+```
+register_rest_route(
+		"v1/rate-limited",
+		'/rate-limited',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'rate_limit_me',
+			'permission_callback' => '__return_true',
+			'rate_limiter'        => array(
+				'uses'     => 5,
+				'interval' => 120,
+			),
+		)
+	);
+```
 
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+Adding the rate_limiter array will enable ratelimiting.
