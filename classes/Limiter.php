@@ -63,7 +63,7 @@ class Limiter {
 		$rate_enabled = isset( $request_attributes['rate_limiter'] );
 
 		// Exit if the current route is not enabled.
-		if ( ! $rate_enabled ) {
+		if ( ! $rate_enabled || true === WP_DEBUG  ) {
 			return $response;
 		}
 
