@@ -60,9 +60,9 @@ class Limiter {
 	 * @param mixed           $response The WP_REST_Response object.
 	 * @param WP_REST_Request $request The WP_REST_Request object.
 	 *
-	 * @return WP_REST_Response The modified response object.
+	 * @return mixed The modified response object or nothing, if the request is not rate limited.
 	 */
-	final public function throttle( $response, WP_REST_Request $request ): WP_REST_Response {
+	final public function throttle( mixed $response, WP_REST_Request $request ): mixed {
 		$request_attributes = $request->get_attributes();
 
 		$rate_enabled = isset( $request_attributes['rate_limiter'] );
