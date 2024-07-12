@@ -9,7 +9,7 @@
         }
     ],
     "require": {
-        "composer/installers": "^1.12.0"
+        "composer/installers": "^v2.3.0"
     },
     "minimum-stability": "stable",
     "require-dev": {
