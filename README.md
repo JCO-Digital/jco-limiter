@@ -1,4 +1,4 @@
-# README #
+# JCO Rate Limiter
 
 This is a plugin for restricting access to a/many WP REST API Endpoint.
 
