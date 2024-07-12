@@ -2,6 +2,9 @@
 
 namespace RateLimiter;
 
+use WP_REST_Request;
+use WP_REST_Response;
+
 require_once 'Client.php';
 
 /**
@@ -34,17 +37,19 @@ class Limiter {
 	/**
 	 * Builds the cache key for a request.
 	 *
-	 * @param \WP_REST_Request $request
+	 * @param WP_REST_Request $request
 	 * @return string
 	 */
-	private function build_cache_key( \WP_REST_Request $request ) {
-		return 'JCOre:RateLimiter' . ':' . filter_var( $request->get_route(), FILTER_SANITIZE_ENCODED ) . $this->identify();
+	private function build_cache_key( WP_REST_Request $request ): string {
+		return sprintf( 'JCOre:RateLimiter:%s%d', filter_var( $request->get_route(), FILTER_SANITIZE_ENCODED ), $this->identify() );
 	}
 
 	/**
-	 * Loads the ratelimiters filters.
+	 * Loads the rate-limiters filters.
+	 *
+	 * @return void
 	 */
-	public function load() {
+	final public function load(): void {
 		add_filter( 'rest_dispatch_request', array( $this, 'throttle' ), 10, 3 );
 	}
 
@@ -52,18 +57,18 @@ class Limiter {
 	/**
 	 * Handles the throttling of enabled endpoints.
 	 *
-	 * @param \WP_REST_Response $response The WP_REST_Response object.
-	 * @param \WP_REST_Request  $request The WP_REST_Request object.
+	 * @param mixed           $response The WP_REST_Response object.
+	 * @param WP_REST_Request $request The WP_REST_Request object.
 	 *
-	 * @return \WP_REST_Response The modified response object.
+	 * @return WP_REST_Response The modified response object.
 	 */
-	public function throttle( $response, \WP_REST_Request $request ) {
+	final public function throttle( $response, WP_REST_Request $request ): WP_REST_Response {
 		$request_attributes = $request->get_attributes();
 
 		$rate_enabled = isset( $request_attributes['rate_limiter'] );
 
 		// Exit if the current route is not enabled.
-		if ( ! $rate_enabled || true === WP_DEBUG  ) {
+		if ( ! $rate_enabled || true === apply_filters( 'jco_rate_limiter_skip', WP_DEBUG ) ) {
 			return $response;
 		}
 
@@ -86,7 +91,7 @@ class Limiter {
 				),
 			);
 
-			$response = new \WP_REST_Response( $data, 429 );
+			$response = new WP_REST_Response( $data, 429 );
 		}
 
 		$this->save_client( $request, $client );
@@ -97,12 +102,13 @@ class Limiter {
 	/**
 	 * Creates a client from cache or creates a new client.
 	 *
-	 * @param \WP_REST_Request $request The WP_REST_Request object.
-	 * @param int              $max_uses Max uses for the client.
-	 * @param int              $interval Interval for the client uses.
+	 * @param WP_REST_Request $request The WP_REST_Request object.
+	 * @param int             $max_uses Max uses for the client.
+	 * @param int             $interval Interval for the client uses.
+	 *
 	 * @return Client
 	 */
-	private function create_client( \WP_REST_Request $request, $max_uses, $interval ) {
+	private function create_client( WP_REST_Request $request, int $max_uses, int $interval ) {
 		$client = get_transient( $this->build_cache_key( $request ) );
 
 		if ( false === $client ) {
@@ -116,10 +122,12 @@ class Limiter {
 	/**
 	 * Saves the client in the cache.
 	 *
-	 * @param \WP_REST_Request $request The WP_REST_Request object.
-	 * @param Client           $client The client object.
+	 * @param WP_REST_Request $request The WP_REST_Request object.
+	 * @param Client          $client The client object.
+	 *
+	 * @return void
 	 */
-	private function save_client( $request, $client ) {
+	private function save_client( WP_REST_Request $request, Client $client ) {
 		set_transient(
 			$this->build_cache_key( $request ),
 			$client,

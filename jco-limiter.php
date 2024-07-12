@@ -41,7 +41,7 @@ $jco_limiter = limiter_instance();
 
 add_action(
 	'rest_api_init',
-	function () use ( $jco_limiter ) {
+	static function () use ( $jco_limiter ) {
 		$jco_limiter->load();
 	}
 );

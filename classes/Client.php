@@ -10,41 +10,45 @@ class Client {
 	 *
 	 * @var string|int
 	 */
-	private $id;
+	private string|int $id;
 
 	/**
 	 * The interval (in seconds) before the usage timer is reset.
 	 *
 	 * @var int
 	 */
-	private $interval;
+	private int $interval;
 
 	/**
 	 * Maximum allowed uses during an interval.
 	 *
 	 * @var int
 	 */
-	private $max_uses;
+	private int $max_uses;
 
 	/**
 	 * The amount of uses during a interval.
 	 *
 	 * @var int
 	 */
-	private $uses;
+	private int $uses;
 
 	/**
 	 * Start time of an interval.
 	 *
-	 * @var
+	 * @var int
 	 */
-	private $start;
+	private int $start;
 
 
 	/**
 	 * Client constructor.
+	 *
+	 * @param int|string $id The id of the client.
+	 * @param int $max_uses The max uses for the client.
+	 * @param int $interval The interval for the client.
 	 */
-	public function __construct( $id, $max_uses, $interval ) {
+	public function __construct( int|string $id, int $max_uses, int $interval ) {
 		$this->id       = $id;
 		$this->max_uses = $max_uses;
 		$this->interval = $interval;
@@ -56,9 +60,10 @@ class Client {
 	 * Adds a number of uses to this client.
 	 *
 	 * @param int $times The amount of uses to add.
+	 *
 	 * @return Client
 	 */
-	public function add_use( $times = 1 ) {
+	final public function add_use( int $times = 1 ): static {
 		$this->uses -= $times;
 		return $this;
 	}
@@ -68,7 +73,7 @@ class Client {
 	 *
 	 * @return int|string
 	 */
-	public function get_id() {
+	final public function get_id(): int|string {
 		return $this->id;
 	}
 
@@ -77,7 +82,7 @@ class Client {
 	 *
 	 * @return int
 	 */
-	public function get_interval() {
+	final public function get_interval(): int {
 		return $this->interval;
 	}
 
@@ -86,7 +91,7 @@ class Client {
 	 *
 	 * @return int
 	 */
-	public function get_max_uses() {
+	final public function get_max_uses(): int {
 		return $this->max_uses;
 	}
 
@@ -95,16 +100,16 @@ class Client {
 	 *
 	 * @return int
 	 */
-	public function get_uses() {
+	final public function get_uses(): int {
 		return $this->uses;
 	}
 
 	/**
 	 * Returns the start time for this interval.
 	 *
-	 * @return mixed
+	 * @return int
 	 */
-	public function get_start() {
+	final public function get_start(): int {
 		return $this->start;
 	}
 
@@ -113,7 +118,7 @@ class Client {
 	 *
 	 * @return int
 	 */
-	public function get_reset() {
+	final public function get_reset(): int {
 		return $this->start + $this->interval - time();
 	}
 
@@ -122,7 +127,7 @@ class Client {
 	 *
 	 * @return bool
 	 */
-	public function is_max_uses_exceeded() {
+	final public function is_max_uses_exceeded(): bool {
 		return 0 > $this->get_uses();
 	}
 
@@ -131,7 +136,7 @@ class Client {
 	 *
 	 * @return array
 	 */
-	public function get_headers() {
+	final public function get_headers(): array {
 		$headers = array(
 			'X-RateLimit-Limit'     => $this->get_max_uses(),
 			'X-RateLimit-Remaining' => $this->get_uses(),
@@ -151,7 +156,7 @@ class Client {
 	 *
 	 * @return array
 	 */
-	public function to_array() {
+	final public function to_array(): array {
 		return array(
 			'max_uses'  => $this->get_max_uses(),
 			'remaining' => $this->is_max_uses_exceeded() ? 0 : $this->get_max_uses(),
