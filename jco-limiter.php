@@ -11,7 +11,7 @@
  * Plugin Name: JCOre Limiter
  * Plugin URI:  https://bitbucket.org/jcodigital/jco-limiter
  * Description: Rate limit endpoints in the WP-Rest API.
- * Version:     1.1.0
+ * Version:     1.1.1
  * Author:      JCO Digital
  * Author URI:  https://jco.fi
  * License:     GPL-2.0+
